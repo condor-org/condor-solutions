@@ -72,8 +72,8 @@ const CIELO_VISTA = {
     contacto: { ...CIELOS[3], sx: 0.2, sy: 0.8 },
 };
 
-const PAUSA = 5400;   // tiempo que una frase queda en pantalla
-const SALIDA = 750;   // lo que tarda en irse
+const PAUSA = 7800;   // tiempo que una frase queda en pantalla
+const SALIDA = 1900;   // lo que tarda en irse
 
 const frase = document.getElementById('frase');
 const actual = document.getElementById('actual');
@@ -209,7 +209,7 @@ addEventListener('touchend', (e) => {
 
 // ---------- Lente ----------
 const lente = document.getElementById('lente');
-const raton = { x: innerWidth / 2, y: innerHeight / 2, activo: false };
+const raton = { x: innerWidth / 2, y: innerHeight / 2, activo: false, toqueHasta: 0 };
 const pos = { x: raton.x, y: raton.y };
 
 addEventListener('pointermove', (e) => {
@@ -222,10 +222,34 @@ addEventListener('pointermove', (e) => {
         pos.y = raton.y;
         lente.classList.add('visible');
     }
+    lente.classList.remove('toque');
     const el = e.target.closest('[data-lente]');
     lente.classList.toggle('grande', !!el && el.dataset.lente === 'grande');
     lente.classList.toggle('media', !!el && el.dataset.lente !== 'grande');
 });
+// En el celular no hay mouse: el dedo hace de lente y mueve la cordillera mientras toca la pantalla.
+function tocar(e) {
+    if (e.pointerType === 'mouse') return;
+    raton.x = e.clientX;
+    raton.y = e.clientY;
+    raton.toqueHasta = performance.now() + 2200;
+    if (e.type === 'pointerdown') {
+        pos.x = raton.x;
+        pos.y = raton.y;
+    }
+    lente.classList.add('visible', 'toque');
+}
+function soltar(e) {
+    if (e.pointerType === 'mouse') return;
+    lente.classList.remove('visible');
+}
+addEventListener('pointerdown', tocar);
+addEventListener('pointermove', tocar);
+addEventListener('pointerup', soltar);
+addEventListener('pointercancel', soltar);
+// La cordillera sigue al mouse o al dedo; si no hay ninguno, se mueve sola.
+const siguiendo = () => raton.activo || performance.now() < raton.toqueHasta;
+
 document.addEventListener('pointerleave', () => lente.classList.remove('visible'));
 document.addEventListener('pointerenter', () => raton.activo && lente.classList.add('visible'));
 
@@ -278,9 +302,12 @@ const CAPAS = [
 const crestas = CAPAS.map(() => 0.5);
 
 function dibujarCordillera(t) {
-    const destino = raton.activo ? raton.x / ancho : 0.5 + Math.sin(t * 0.07) * 0.22;
+    // Sin mouse ni dedo, el macizo va y viene solo, a un ritmo que no se repite.
+    const destino = siguiendo() ? raton.x / ancho : 0.5 + 0.34 * Math.sin(t * 0.13) + 0.12 * Math.sin(t * 0.31 + 1);
     const baja = (cielo.piso - 0.68) * alto;
     const apertura = Math.max(ancho * 0.3, 220);
+    // En pantallas angostas entran menos cumbres, para que no queden apretadas y en punta.
+    const angosto = Math.max(0.42, Math.min(1, ancho / 1000));
 
     CAPAS.forEach((capa, n) => {
         if (ave.capa === n) dibujarCondor();
@@ -289,7 +316,7 @@ function dibujarCordillera(t) {
         const cx = crestas[n] * ancho;
         const corrimiento = (crestas[n] - 0.5) * (0.1 + capa.hondo * 0.22) + t * 0.0025 * (0.4 + capa.hondo);
         const perfil = (x) => {
-            const u = (x / ancho + corrimiento) * capa.frec + capa.semilla;
+            const u = (x / ancho + corrimiento) * capa.frec * angosto + capa.semilla;
             const forma = 0.6 * pico(u) + 0.28 * pico(u * 2.37 + 0.31 + t * 0.006) + 0.12 * pico(u * 4.9 + 0.72 - t * 0.009);
             // El macizo crece donde está el mouse.
             const d = (x - cx) / apertura;
@@ -589,6 +616,11 @@ function moverCondor(t) {
 }
 
 function dibujarCondor() {
+    // En el celular, Nosotros y Contacto son puro texto: ahí el cóndor se desvanece.
+    const presencia = ancho < 700 ? 1 - ave.internas : 1;
+    if (presencia < 0.02) return;
+    ctx.save();
+    ctx.globalAlpha = presencia;
     const tinta = rgb(mezcla(TINTA, cielo.medio, ave.niebla), 0.9);
     const blanco = rgb(mezcla(BLANCO_AVE, cielo.medio, ave.niebla * 0.7), 0.96);
     const gris = rgb(mezcla(mezcla(TINTA, BLANCO_AVE, 0.22), cielo.medio, ave.niebla), 0.9); // desde abajo apenas se insinúa
@@ -645,18 +677,19 @@ function dibujarCondor() {
         }
         ctx.fill();
     });
+    ctx.restore();
 }
 
 function dibujar(ms) {
     const t = movimientoReducido ? 0 : ms / 1000;
 
     // El cielo se acerca de a poco al de la frase actual.
-    const k = 0.007;
+    const k = 0.005;
     COLORES.forEach((c) => { cielo[c] = mezcla(cielo[c], aRgb(cieloDestino[c]), k); });
     cielo.sx += (cieloDestino.sx - cielo.sx) * k;
     cielo.sy += (cieloDestino.sy - cielo.sy) * k;
     // En Nosotros y Contacto la cordillera baja para dejarle lugar al texto.
-    cielo.piso += ((vista === 'inicio' ? 0.68 : 0.84) - cielo.piso) * 0.018;
+    cielo.piso += ((vista === 'inicio' ? 0.68 : ancho < 700 ? 0.95 : 0.84) - cielo.piso) * 0.012;
 
     const grad = ctx.createLinearGradient(0, 0, 0, alto * 0.9);
     grad.addColorStop(0, rgb(cielo.alto));

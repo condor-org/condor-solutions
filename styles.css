@@ -66,7 +66,7 @@ a { color: inherit; text-decoration: none; }
 .enlace, .marca, .idioma button {
     display: inline-block;
     padding: 10px 4px;
-    transition: letter-spacing 0.6s var(--suave), opacity 0.4s;
+    transition: letter-spacing 0.9s var(--suave), opacity 0.6s;
 }
 .enlace:hover { letter-spacing: 0.26em; }
 .enlace { opacity: 0.7; }
@@ -88,7 +88,7 @@ a { color: inherit; text-decoration: none; }
     align-items: center;
     gap: 12px;
     font-variant-numeric: tabular-nums;
-    transition: opacity 0.6s;
+    transition: opacity 1s;
 }
 body:not([data-vista="inicio"]) .contador { opacity: 0; }
 .riel {
@@ -128,7 +128,7 @@ body:not([data-vista="inicio"]) .contador { opacity: 0; }
     padding: 96px var(--margen) 96px;
     visibility: hidden;
     pointer-events: none;
-    transition: visibility 0s 0.7s;
+    transition: visibility 0s 1.1s;
 }
 body[data-vista="inicio"] #v-inicio,
 body[data-vista="nosotros"] #v-nosotros,
@@ -155,14 +155,17 @@ body[data-vista="contacto"] #v-contacto {
 
 .frase .palabra {
     display: inline-block;
+    /* Aire alrededor de cada palabra: sin esto, el desenfoque recorta la cola de la g y la j en itálica. */
+    padding: 0.14em 0.16em 0.24em;
+    margin: -0.14em -0.16em -0.24em;
     opacity: 0;
     filter: blur(14px);
     transform: translateY(0.35em) rotate(1.5deg);
     transition:
-        opacity 1.5s var(--suave),
-        filter 1.5s var(--suave),
-        transform 1.7s var(--suave);
-    transition-delay: calc(var(--i) * 140ms);
+        opacity 2.1s var(--suave),
+        filter 2.1s var(--suave),
+        transform 2.4s var(--suave);
+    transition-delay: calc(var(--i) * 190ms);
     will-change: opacity, filter, transform;
 }
 .frase .palabra em, .titular em { font-style: italic; padding-right: 0.04em; }
@@ -176,8 +179,8 @@ body[data-vista="contacto"] #v-contacto {
     opacity: 0;
     filter: blur(12px);
     transform: translateY(-0.25em);
-    transition-duration: 0.6s;
-    transition-delay: calc(var(--i) * 40ms);
+    transition-duration: 1.7s;
+    transition-delay: calc(var(--i) * 90ms);
 }
 
 /* Nosotros y Contacto */
@@ -192,7 +195,7 @@ body[data-vista="contacto"] #v-contacto {
     opacity: 0;
     filter: blur(10px);
     transform: translateY(18px);
-    transition: opacity 0.5s, filter 0.5s, transform 0.5s;
+    transition: opacity 0.9s, filter 0.9s, transform 0.9s;
 }
 body[data-vista="nosotros"] #v-nosotros .rev,
 body[data-vista="contacto"] #v-contacto .rev {
@@ -200,10 +203,10 @@ body[data-vista="contacto"] #v-contacto .rev {
     filter: blur(0);
     transform: none;
     transition:
-        opacity 1.1s var(--suave),
-        filter 1.1s var(--suave),
-        transform 1.3s var(--suave);
-    transition-delay: calc(0.45s + var(--i) * 110ms);
+        opacity 1.8s var(--suave),
+        filter 1.8s var(--suave),
+        transform 2s var(--suave);
+    transition-delay: calc(0.8s + var(--i) * 160ms);
 }
 
 .titular {
@@ -306,10 +309,10 @@ body[data-vista="contacto"] #v-contacto .rev {
     pointer-events: none;
     opacity: 0;
     transition:
-        width 0.6s var(--suave),
-        height 0.6s var(--suave),
-        margin 0.6s var(--suave),
-        opacity 0.4s;
+        width 0.9s var(--suave),
+        height 0.9s var(--suave),
+        margin 0.9s var(--suave),
+        opacity 0.7s;
 }
 .lente.visible { opacity: 1; }
 .lente.media { width: 76px; height: 76px; margin: -38px 0 0 -38px; }
@@ -318,9 +321,9 @@ body[data-vista="contacto"] #v-contacto .rev {
 @media (hover: hover) and (pointer: fine) {
     body, a, button, .frase { cursor: none; }
 }
-@media (hover: none), (pointer: coarse) {
-    .lente { display: none; }
-}
+/* Con el dedo, el lente es un círculo mediano que aparece al tocar y se apaga al soltar. */
+.lente.toque { width: 150px; height: 150px; margin: -75px 0 0 -75px; }
+#v-inicio { touch-action: none; }
 
 @keyframes aparecer { to { opacity: 1; } }
 
@@ -330,7 +333,7 @@ body[data-vista="contacto"] #v-contacto .rev {
     .riel { width: 40px; }
     .lema { display: none; }
     .barra-abajo { grid-template-columns: 1fr 1fr; }
-    .vista { padding-top: 84px; padding-bottom: 84px; place-items: start center; }
+    .vista { padding-top: 84px; padding-bottom: 120px; place-items: start center; }
     #v-inicio { place-items: center; }
     .parrafos { grid-template-columns: 1fr; gap: 14px; }
     .pasos { grid-template-columns: 1fr 1fr; }
