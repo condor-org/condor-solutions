@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Condor Solutions</title>
+    <meta name="description" content="Condor Solutions. Escuchamos, analizamos y resolvemos.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body data-vista="inicio">
+    <canvas id="aire" aria-hidden="true"></canvas>
+
+    <header class="barra barra-arriba">
+        <a href="#nosotros" class="enlace" data-lente data-i18n="nosotros">Nosotros</a>
+        <a href="#" class="marca" data-lente>Condor Solutions</a>
+        <a href="#contacto" class="enlace" data-lente data-i18n="contacto">Contacto</a>
+    </header>
+
+    <main>
+        <section class="vista" id="v-inicio" aria-live="polite">
+            <h1 class="frase" id="frase" data-lente="grande"></h1>
+        </section>
+
+        <section class="vista" id="v-nosotros">
+            <div class="columna">
+                <h2 class="titular rev" style="--i:0" data-i18n="n_titular"></h2>
+                <div class="parrafos">
+                    <p class="rev" style="--i:1" data-i18n="n_p1"></p>
+                    <p class="rev" style="--i:2" data-i18n="n_p2"></p>
+                    <p class="rev" style="--i:3" data-i18n="n_p3"></p>
+                </div>
+                <ol class="pasos">
+                    <li class="rev" style="--i:4"><span class="num">01</span><h3 data-i18n="s1"></h3><p data-i18n="s1d"></p></li>
+                    <li class="rev" style="--i:5"><span class="num">02</span><h3 data-i18n="s2"></h3><p data-i18n="s2d"></p></li>
+                    <li class="rev" style="--i:6"><span class="num">03</span><h3 data-i18n="s3"></h3><p data-i18n="s3d"></p></li>
+                    <li class="rev" style="--i:7"><span class="num">04</span><h3 data-i18n="s4"></h3><p data-i18n="s4d"></p></li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="vista" id="v-contacto">
+            <div class="columna centro">
+                <h2 class="titular rev" style="--i:0" data-i18n="c_titular"></h2>
+                <div class="vias">
+                    <a class="via rev" style="--i:1" data-lente href="mailto:contacto@cnd-ia.com">
+                        <span class="via-etiqueta" data-i18n="c_mail"></span>
+                        <span class="via-dato">contacto@cnd-ia.com</span>
+                    </a>
+                    <a class="via rev" style="--i:2" data-lente href="https://wa.me/5491160513033" target="_blank" rel="noopener">
+                        <span class="via-etiqueta" data-i18n="c_wa"></span>
+                        <span class="via-dato">+54 9 11 6051-3033</span>
+                    </a>
+                </div>
+                <p class="nota rev" style="--i:3" data-i18n="c_nota"></p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="barra barra-abajo">
+        <div class="contador" aria-hidden="true">
+            <span id="actual">01</span>
+            <span class="riel"><span class="avance" id="avance"></span></span>
+            <span id="total">08</span>
+        </div>
+        <!-- Selector de prueba: elige la ilustración de fondo. Se quita cuando se decida una. -->
+        <div class="escenas" role="group" aria-label="Ilustración">
+            <button type="button" data-escena="relieve" data-lente>Relieve</button>
+            <button type="button" data-escena="flujo" data-lente>Flujo</button>
+            <button type="button" data-escena="malla" data-lente>Malla</button>
+        </div>
+        <div class="idioma" role="group" aria-label="Idioma">
+            <a class="version" href="../" data-lente>V1</a>
+            <a class="version activo" href="./" data-lente>V2</a>
+            <span class="version-sep" aria-hidden="true"></span>
+            <button type="button" data-idioma="es" data-lente class="activo">ES</button>
+            <button type="button" data-idioma="en" data-lente>EN</button>
+        </div>
+    </footer>
+
+    <div class="lente" id="lente" aria-hidden="true"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
